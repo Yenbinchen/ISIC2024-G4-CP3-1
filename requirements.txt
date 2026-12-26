@@ -1,0 +1,12 @@
+torch
+torchvision
+timm
+lightgbm
+catboost
+xgboost
+scikit-learn
+pandas
+numpy
+h5py
+Pillow
+matplotlib

@@ -1,11 +1,11 @@
-# 第二部分：Checkpoint 3 口頭報告採用版本
+# ISIC 2024 皮膚癌偵測：CNN + GBDT Stacking（G4 第二部分）
 
 ISIC 2024 – Skin Cancer Detection with 3D-TBP｜深度學習 CGUDL 2026 Fall｜第 4 組（G4）
 
-本資料夾為書面報告「第二部分」（B1～B10 章）對應的程式碼，由 B1329021 陳彥斌、B1329043 陳昕揚負責，也是 Week 16 口頭報告使用的 Checkpoint 3 版本。
-第一部分（葉馨、林子軒、王靖妤）的程式碼請見本 repo 的其他檔案。
+本 repo 為書面報告「第二部分：Checkpoint 3 口頭報告採用版本」（B1～B10 章）對應的程式碼，由 B1329021 陳彥斌、B1329043 陳昕揚負責，也是 Week 16 口頭報告使用的 Checkpoint 3 版本。
+第一部分（葉馨、林子軒、王靖妤）的程式碼另外放在：https://github.com/Jefflin666/Message-analysis
 
-> 本資料夾的 Exp6、Exp7 與第一部分同名的實驗不同：
+> 本 repo 的 Exp6、Exp7 與第一部分同名的實驗不同：
 > **Exp6 = Exp4 + img_score**，**Exp7 = Exp6 + img_score_pnorm + img_score_prank**（皆為把 CNN 分數加入 GBDT 的 Stacking）。
 
 ## 方法概要
@@ -25,6 +25,7 @@ ISIC 2024 – Skin Cancer Detection with 3D-TBP｜深度學習 CGUDL 2026 Fall�
 | `notebooks/04_verify_fold_bootstrap.ipynb` | 逐折配對比較、病人層級 bootstrap 95% CI | notebook065408024c |
 | `notebooks/05_verify_exp5_age_features.ipynb` | Exp5 年齡相對特徵延伸驗證（資料檢查、換種子、對照組） | notebook4451aab1d8 |
 | `results/` | CP2 結果表與各 notebook 輸出的圖 | — |
+| `requirements.txt` | 主要套件（Kaggle 環境皆已內建） | — |
 
 ## 執行順序（Kaggle）
 
@@ -33,7 +34,11 @@ ISIC 2024 – Skin Cancer Detection with 3D-TBP｜深度學習 CGUDL 2026 Fall�
 3. `04`：CPU 即可，需加入 `01` 的輸出（使用 `cnn_oof.csv`）。
 4. `00`、`05`：CPU 即可，只需競賽資料。
 
-模型權重（`.pth`）與競賽資料檔案較大且受競賽規則限制，未放入 repo，請依上述步驟在 Kaggle 重新產生。
+模型權重（`.pth`）與競賽資料檔案較大且受競賽規則限制，未放入本 repo，請依上述步驟在 Kaggle 重新產生。
+
+## 套件
+
+Python 3、PyTorch、timm、torchvision、LightGBM、CatBoost、XGBoost、scikit-learn、pandas、numpy、h5py、Pillow、matplotlib（見 `requirements.txt`，Kaggle Notebook 預設環境皆已安裝）。
 
 ## 主要結果
 
@@ -47,6 +52,13 @@ ISIC 2024 – Skin Cancer Detection with 3D-TBP｜深度學習 CGUDL 2026 Fall�
 
 - Exp7 − Exp4：5/5 折進步；病人層級 bootstrap（500 次）95% CI [0.00121, 0.00889]。
 - Kaggle 分數皆為逾期提交（Late Submission），沒有正式排名。
+
+## 組員分工（第二部分）
+
+| 組員 | 負責內容 |
+|---|---|
+| B1329021 陳彥斌 | CNN 影像模型訓練與 v1 → v2 優化；Stacking 串接、防洩漏檢查與影像醜小鴨特徵（Exp6、Exp7）；最終推論與 Kaggle 提交 |
+| B1329043 陳昕揚 | 結果分析與驗證：Kaggle 成績比較、逐折配對比較與病人層級 bootstrap、年齡相對特徵延伸驗證；與第一部分排名融合的比較分析 |
 
 ## AI 使用聲明
 
